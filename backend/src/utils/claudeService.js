@@ -299,8 +299,16 @@ Respond with ONLY valid Turtle SHACL code, no explanations.
 `
 
   const message = await client.messages.create({
-    model: 'claude-3-5-sonnet-20241022',
-    max_tokens: 8192,
-    messages: [
-      {
-        const message = await callClaude(prompt, 8192)
+  model: "claude-3-5-sonnet-20241022",
+  max_tokens: 8192,
+  messages: [
+    {
+      role: "user",
+      content: await callClaude(prompt, 8192)
+    }
+  ]
+  })
+
+  const text = extractTextFromAnthropicMessage(message)
+  return text || shaclGraph
+}
